@@ -21,8 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      # shortcut: no lockfile in repo yet, so builds are not pinned; commit package-lock.json and go back to `npm ci` + cache
+      - run: npm install
       - run: npm run build
         env:
           PAGES: '1'
