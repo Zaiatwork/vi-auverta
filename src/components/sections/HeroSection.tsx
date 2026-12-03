@@ -5,8 +5,6 @@ import { WordReveal } from '@/src/components/ui/WordReveal'
 import { useWordReveal } from '@/src/hooks/useWordReveal'
 import { ensureGsap, gsap, prefersReducedMotion, scrollToTarget } from '@/src/lib/motion'
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
-
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const underlineRef = useRef<SVGPathElement>(null)
@@ -76,16 +74,19 @@ export default function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className={`relative flex min-h-screen flex-col justify-between bg-paper bg-[radial-gradient(ellipse_at_78%_30%,rgba(238,235,246,0.95),transparent_58%)] px-[clamp(20px,5vw,72px)] pt-28 pb-10 text-night transition-opacity duration-300 md:pt-32 md:pb-12 ${
+      className={`relative flex min-h-screen flex-col justify-between bg-paper bg-[radial-gradient(ellipse_at_50%_40%,rgba(238,235,246,0.95),transparent_62%)] px-[clamp(20px,5vw,72px)] pt-28 pb-10 text-night transition-opacity duration-300 md:pt-32 md:pb-12 ${
         heroVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      <div className="mx-auto grid w-full max-w-[1280px] flex-1 items-center gap-12 lg:grid-cols-[1.22fr_0.78fr] lg:gap-12">
-        {/* Left column */}
-        <div data-auva-keepout className="max-w-[780px]">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center">
+        {/* Centered Hero content */}
+        <div
+          data-auva-keepout
+          className="mx-auto flex max-w-[920px] flex-col items-center text-center"
+        >
           <p
             data-body-reveal
-            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-night/60"
+            className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-night/60"
           >
             <span>Independent minds</span>
             <span aria-hidden="true">&middot;</span>
@@ -94,7 +95,7 @@ export default function HeroSection() {
             <span>Big energy</span>
           </p>
 
-          <div data-tour-target="hero-headline">
+          <div data-tour-target="hero-headline" className="w-full text-center">
             <WordReveal
               as="h1"
               ariaLabel="A little bold. A lot of possibility."
@@ -133,13 +134,17 @@ export default function HeroSection() {
 
           <p
             data-body-reveal
-            className="mt-7 max-w-[46ch] text-base leading-[1.6] text-night/75 md:text-lg"
+            className="mx-auto mt-7 max-w-[46ch] text-center text-base leading-[1.6] text-night/75 md:text-lg"
           >
             We turn ambitious businesses into brands people feel, remember, and choose — brand,
             web, and growth under one roof.
           </p>
 
-          <div data-body-reveal className="mt-8 flex flex-wrap items-center gap-5 sm:gap-7">
+          <div
+            data-body-reveal
+            data-tour-target="hero-actions"
+            className="mt-8 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
+          >
             <a
               href="#cta"
               onClick={(e) => {
@@ -173,56 +178,6 @@ export default function HeroSection() {
                 &rarr;
               </span>
             </a>
-          </div>
-        </div>
-
-        {/* Right column: Clean layered editorial showcase without static Auva clutter */}
-        <div
-          data-body-reveal
-          data-auva-keepout
-          data-tour-target="hero-showcase"
-          className="relative hidden lg:flex flex-col items-end justify-center"
-        >
-          <div className="relative w-full max-w-[390px]">
-            <a
-              href="#super-powers"
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToTarget('#super-powers', 1.25, -24)
-              }}
-              className="group block overflow-hidden rounded-[22px] border border-night/10 bg-white p-2.5 auverta-card-shadow transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-night">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`${BASE}/images/branding.webp`}
-                  alt="Auverta Studio visual craft"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-3 px-4 py-3.5 text-white">
-                  <span className="font-display text-lg font-extrabold tracking-[-0.03em]">
-                    Craft meets velocity
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime tabular-nums">
-                    2026 &rarr;
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            {/* Overlapping compact corner metric tile */}
-            <div className="mt-3 flex items-center justify-between border-t border-night/10 pt-2.5 text-night">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-night/60">
-                Brand &middot; Web &middot; Growth
-              </span>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-violet">
-                All under one roof
-              </span>
-            </div>
           </div>
         </div>
       </div>

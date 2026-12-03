@@ -5,7 +5,7 @@ import { initLenisSync, scheduleScrollTriggerRefresh } from '@/src/lib/motion'
 import Preloader from '@/src/components/sections/Preloader'
 import Header from '@/src/components/sections/Header'
 import HeroSection from '@/src/components/sections/HeroSection'
-import SuperPowersSection from '@/src/components/sections/SuperPowersSection'
+import PowersJourney from '@/src/components/powers/PowersJourney'
 import FlowTunnelSection from '@/src/components/sections/FlowTunnelSection'
 import FaqSection from '@/src/components/sections/FaqSection'
 import CtaSection from '@/src/components/sections/CtaSection'
@@ -28,7 +28,7 @@ export default function HomePage() {
       <Header />
       <main id="main">
         <HeroSection />
-        <SuperPowersSection />
+        <PowersJourney />
         <FlowTunnelSection />
         <FaqSection />
         <CtaSection />
