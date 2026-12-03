@@ -1,11 +1,20 @@
-<div align="center">
+﻿# Auverta Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Next.js (App Router) + Tailwind v4 + Framer Motion + React Three Fiber + Supabase.
 
-  <h1>Built with AI Studio</h2>
+## Run
+```bash
+npm install
+cp .env.example .env.local   # fill in the Supabase values (optional for local UI work)
+npm run dev
+```
+Without Supabase env the site runs on seed projects, and `/api/contact` and `/api/newsletter` answer 503.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Database
+`supabase/migrations/001_init.sql` creates `inquiries`, `projects` and `subscribers` with RLS (anon can only read `projects`). Review and run it in the Supabase SQL editor. Leads are written server-side with `SUPABASE_SERVICE_ROLE_KEY`, which must never be exposed to the browser.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Notes
+- Needs a Node host (API routes). It does not deploy as a static export or to PHP-only shared hosting.
+- Rate limiting is in-memory per instance (`lib/rate-limit.ts`); use a shared store if you scale out.
+- CSP lives in `next.config.ts`.
+- Brand fonts (GHIGA, Grift) are not redistributed; place them in `app/fonts`.
